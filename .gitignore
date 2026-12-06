@@ -235,5 +235,8 @@ measurements.local.sqlite3
 # Security archive directory (on early iterations)
 _security/
 
-# Graphs directory (on ealry iterations)
+# Graphs directory (on early iterations)
 graphs/
+
+# Models directory (on early iterations)
+models/

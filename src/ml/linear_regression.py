@@ -4,34 +4,29 @@ import numpy as np
 import matplotlib.pyplot as plt
 import pathlib
 from datetime import datetime
-# import joblib
+import joblib
 
 
 class LinearRegressionHandler:
+    DEFAULT_MODEL_PATH = pathlib.Path(__file__).resolve().parent / "models" / "linear_regression.joblib"
+
     def __init__(self):
-        self._is_loaded = False
-        self._is_preprocessed = False
-        self._is_fitted = False
+        self._loaded_data = None
+        self._preprocessed_data = None
         self._model = None
         self._min_samples = 50
         self._temperature_range = (0.0, 50.0)
         self._humidity_range = (20.0, 90.0)
+        self._trained_range = None
 
-    def _require_load(self):
-        if not self._is_loaded:
-            raise RuntimeError("Data has not yet been loaded!")
-
-    def _require_preprocess(self):
-        if not self._is_preprocessed:
-            raise RuntimeError("Data has not yet been preprocessed!")
-
-    def _require_fit(self):
-        if not self._is_fitted:
-            raise RuntimeError("Model has not yet been fitted!")
+    def _require(self, value, message):
+        if value is None:
+            raise RuntimeError(message)
 
     def _require_min_samples(self, actual_len):
         if actual_len < self._min_samples:
             raise ValueError(f"Amount of {self._min_samples} samples (minimal) is required (computed: {actual_len}, needed {self._min_samples - actual_len} more)! Try again with more data.")
+
 
     def load_data(self, measurements: list[dict]):
         X, y = [], []
@@ -50,15 +45,17 @@ class LinearRegressionHandler:
 
         self._loaded_data = (np.array(X), np.array(y))
 
-        self._is_loaded = True
-        self._is_preprocessed = False
-        self._is_fitted = False
-        self._model = None
+        if self._preprocessed_data is not None:
+            self._preprocessed_data = None
+            self._model = None
+            self._trained_range = None
+
 
         return self._loaded_data
 
+
     def preprocess(self):
-        self._require_load()
+        self._require(self._loaded_data, "Data has not yet been loaded!")
 
         X, y = self._loaded_data
         t_min, t_max = self._temperature_range
@@ -82,15 +79,14 @@ class LinearRegressionHandler:
         self._require_min_samples(len(X_clean))
 
         self._preprocessed_data = train_test_split(X_clean, y_clean, test_size=0.2, shuffle=True, random_state=42)
-
-        self._is_preprocessed = True
-        self._is_fitted = False
         self._model = None
+        self._trained_range = None
 
         return self._preprocessed_data
 
+
     def fit(self):
-        self._require_preprocess()
+        self._require(self._preprocessed_data, "Data has not yet been preprocessed!")
 
         X_train, X_test, y_train, y_test = self._preprocessed_data
 
@@ -100,45 +96,94 @@ class LinearRegressionHandler:
         print(f"Model score after training (R^2 on test set): {model.score(X_test, y_test)}")
 
         self._model = model
-        self._is_fitted = True
+        self._trained_range = (float(X_train.min()), float(X_train.max()))
 
         return self._model
 
+
     def predict(self, X):
-        self._require_fit()
+        self._require(self._model, "Model has not yet been fitted or loaded from a file!")
 
         X = np.array(X, dtype=float).reshape(-1, 1)
         y = self._model.predict(X)
 
         return y.tolist()
 
-    def visualize(self, save_fig: bool = False):
-        self._require_fit()
 
-        X, y = self._loaded_data
+    def visualize(self, save_fig: bool = False):
+        self._require(self._model, "Model has not yet been fitted or loaded from a file!")
+
+        plt.figure()
+
+        if self._loaded_data is not None:
+            X, y = self._loaded_data
+            plt.scatter(X, y, color="green", label="Actual data")
+        else:
+            X_min, X_max = self._trained_range
+            X = np.linspace(X_min, X_max, 100).reshape(-1, 1)
+            print("Only \"Predicted data\" graph will be available, because actual data wasn't loaded from database. Instead, it was provided from a file-preloaded model.")
+
         y_pred_all = self.predict(X)
 
-        plt.scatter(X, y, color="green", label="Actual data")
         plt.scatter(X, y_pred_all, color="blue", label="Predicted data")
-        plt.title("Predicted plot from loaded data (general)")
+        plt.title("Linear regression (temperature vs humidity)")
         plt.xlabel("Temperature (°C)")
         plt.ylabel("Humidity (%)")
         plt.legend()
         plt.grid(True)
+
         if save_fig:
             graphs_dir = pathlib.Path(__file__).resolve().parent / "graphs"
             graphs_dir.mkdir(exist_ok=True)
 
             timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
             plt.savefig(graphs_dir / f"linear_regression_{timestamp}.png")
+
         plt.show()
 
-    # def load_model(self):
-    #     ...
-    #     self._is_fitted = True
-    #     raise NotImplementedError
+
+    def load_model(self, path: str | pathlib.Path = DEFAULT_MODEL_PATH):
+        if not isinstance(path, (str, pathlib.Path)):
+            raise TypeError("Path should be provided as string or Path object (pathlib.Path)!")
+        
+        if not isinstance(path, pathlib.Path):
+            path = pathlib.Path(path)
+
+        if not path.is_file():
+            raise FileNotFoundError(f"Model file not found ({path})!")
+
+        payload = joblib.load(path)
+
+        if not (isinstance(payload, tuple) and len(payload) == 2):
+            raise TypeError("Expected (model, x_range) format, got another one.")
+
+        model, trained_range = payload
+
+        if not isinstance(model, LinearRegression):
+            raise TypeError(f"Expected LinearRegression, got {type(model).__name__}!")
+
+        if (
+            not isinstance(trained_range, tuple)
+            or len(trained_range) != 2
+            or not all(isinstance(v, float) for v in trained_range)
+            or trained_range[0] >= trained_range[1]
+        ):
+            raise ValueError("Trained range must be a pair of floating-point numbers (min - lower, max - higher).")
+
+        self._model = model
+        self._trained_range = trained_range
+        self._preprocessed_data = None
+
+        return self._model
+
     
-    # def save_model(self):
-    #     self._require_fit()
-    #     ...
-    #     raise NotImplementedError
+    def save_model(self, path: str | pathlib.Path = DEFAULT_MODEL_PATH):
+        self._require(self._model, "Model has not yet been fitted!")
+        self._require(self._preprocessed_data, "Model was loaded from a file. Saving is allowed only for models trained with this handler.")
+
+        path = pathlib.Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+
+        joblib.dump((self._model, self._trained_range), path)
+
+        return path
