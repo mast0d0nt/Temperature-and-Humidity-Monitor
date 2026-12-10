@@ -31,6 +31,17 @@ class DatabaseManager:
                 value REAL NOT NULL
             )
         """)
+
+    def read_config(self):
+        cursor = self._connection.cursor()
+        cursor.execute("""
+            SELECT * FROM config
+        """)
+
+        config_raw = cursor.fetchall()
+        config = {row["key"]: row["value"] for row in config_raw}
+
+        return config
     
     def update_config(self, config: list[tuple]):
         with self._connection:
@@ -39,7 +50,7 @@ class DatabaseManager:
                 VALUES (?, ?)
             """, config)
 
-    def read(self, limit: int = None):
+    def read(self, limit: int | None = None):
         cursor = self._connection.cursor()
         if limit is None:
             cursor.execute("""
@@ -57,6 +68,18 @@ class DatabaseManager:
         measurements = list(dict(m) for m in measurements_raw)
 
         return measurements
+
+    def read_one(self, uuid: str):
+        cursor = self._connection.cursor()
+        cursor.execute("""
+            SELECT * FROM measurements
+            WHERE uuid = ?
+        """, (uuid,))
+
+        measurement_raw = cursor.fetchone()
+        measurement = dict(measurement_raw) if measurement_raw else None
+
+        return measurement
         
 
     def write(self, records: list[dict]):
