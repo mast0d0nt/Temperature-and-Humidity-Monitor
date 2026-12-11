@@ -177,13 +177,16 @@ class LinearRegressionHandler:
         return self._model
 
     
-    def save_model(self, path: str | pathlib.Path = DEFAULT_MODEL_PATH):
+    def save_model(self, path: str | pathlib.Path = DEFAULT_MODEL_PATH, overwrite: bool = False):
         self._require(self._model, "Model has not yet been fitted!")
         self._require(self._preprocessed_data, "Model was loaded from a file. Saving is allowed only for models trained with this handler.")
 
         path = pathlib.Path(path)
-        path.parent.mkdir(parents=True, exist_ok=True)
 
+        if path.exists() and not overwrite:
+            raise FileExistsError(f"Model file already exists. Pass \"overwrite=True\" to replace it with new one.")
+        
+        path.parent.mkdir(parents=True, exist_ok=True)
         joblib.dump((self._model, self._trained_range), path)
 
         return path
