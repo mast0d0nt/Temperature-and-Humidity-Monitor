@@ -1,7 +1,8 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Query, Path
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import HTTPException
 import uvicorn
+import pathlib
 
 from src.utilities.database_manager import DatabaseManager
 from src.ml.linear_regression import LinearRegressionHandler
@@ -9,13 +10,15 @@ from src.ml.linear_regression import LinearRegressionHandler
 app = FastAPI()
 
 model_handler = LinearRegressionHandler()
-model = model_handler.load_model()
+model_handler.load_model()
+
+FRONTEND_DIST = pathlib.Path(__file__).resolve().parent / "frontend" / "dist"
 
 
 @app.get("/api/measurements")
-def get_measurements():
+def get_measurements(limit: int | None = Query(None, ge=1, le=1000)):
     with DatabaseManager() as database_manager:
-        measurements = database_manager.read()
+        measurements = database_manager.read(limit)
 
     return JSONResponse(measurements)
 
@@ -52,7 +55,7 @@ def get_config():
 
 
 @app.get("/api/predict/{x}")
-def get_prediction(x: float):
+def get_prediction(x: float = Path(..., ge=0, le=50)):
     y_pred = round(model_handler.predict(x)[0], 2)
 
     return JSONResponse({
