@@ -1,0 +1,41 @@
+@use "../../styles/hacker" as *;
+
+.box {
+    position: relative;
+    height: 150px;
+    overflow: hidden;
+    border-bottom: 3px solid $green;
+}
+
+.ruler {
+    position: absolute;
+    top: -130px;
+    left: 50%;
+    width: 36px;
+    height: 130px;
+    margin-left: -18px;
+    background:
+        repeating-linear-gradient(180deg, $green 0 1px, transparent 1px 8px) right top / 14px 100% no-repeat,
+        repeating-linear-gradient(180deg, $green 0 1px, transparent 1px 40px) right top / 24px 100% no-repeat,
+        rgba($green, 0.12);
+    border: 1px solid $green-dim;
+    animation: drop 2.4s cubic-bezier(0.5, 0, 1, 0.6) infinite;
+}
+
+@keyframes drop {
+    0% {
+        transform: translateY(0);
+    }
+
+    72%,
+    100% {
+        transform: translateY(285px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ruler {
+        animation: none;
+        top: 10px;
+    }
+}

@@ -1,0 +1,20 @@
+$font: "JetBrains Mono", "Fira Code", ui-monospace, Consolas, monospace;
+$green: #39ff88;
+$green-dim: #1f9d55;
+$red: #ff4d5e;
+$panel: rgba(2, 16, 8, 0.72);
+$amber: #ffb020;
+$cyan: #38d6ff;
+
+@mixin glow($c, $s: 8px) {
+    text-shadow: 0 0 $s $c;
+}
+
+@mixin panel($c) {
+    background:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px),
+        $panel;
+    border: 1px solid $c;
+    border-radius: 4px;
+    box-shadow: 0 0 14px rgba($c, 0.25), inset 0 0 18px rgba($c, 0.06);
+}

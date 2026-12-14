@@ -1,0 +1,127 @@
+@use "../../styles/hacker" as *;
+
+.heading {
+    @include glow($green, 8px);
+    font-family: $font;
+    color: $green;
+
+    &::before {
+        content: "# ";
+        color: $green-dim;
+    }
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.value {
+    @include glow($green, 10px);
+    margin: 0;
+    font-size: clamp(22px, 4.5vw, 30px);
+    font-weight: 700;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+
+    small {
+        margin-left: 4px;
+        font-size: 13px;
+        color: $green-dim;
+        text-shadow: none;
+    }
+}
+
+.sub {
+    margin: 8px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: $green-dim;
+}
+
+.dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 14px;
+    margin: 0;
+    font-size: 13px;
+
+    dt {
+        color: $green-dim;
+    }
+
+    dd {
+        margin: 0;
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
+}
+
+.part {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+
+    .sub {
+        margin: 0;
+    }
+}
+
+.resistor {
+    flex: 0 0 96px;
+    width: 96px;
+    height: auto;
+}
+
+.levels {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.level {
+    display: grid;
+    grid-template-columns: auto 76px 1fr 3ch;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
+    font-size: 13px;
+}
+
+.levelName {
+    letter-spacing: 0.04em;
+}
+
+.track {
+    height: 8px;
+    overflow: hidden;
+    background: rgba($green, 0.12);
+    border-radius: 4px;
+}
+
+.fill {
+    display: block;
+    height: 100%;
+    background: var(--c);
+    box-shadow: 0 0 8px var(--c);
+    border-radius: 4px;
+}
+
+.count {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.info {
+    --c: #{$green};
+}
+
+.warning {
+    --c: #{$amber};
+}
+
+.error {
+    --c: #{$red};
+}

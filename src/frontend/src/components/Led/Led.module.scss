@@ -1,0 +1,24 @@
+@use "../../styles/hacker" as *;
+
+.led {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 0 7px var(--c);
+    vertical-align: middle;
+}
+
+.ok {
+    --c: #{$green};
+}
+
+.warn {
+    --c: #{$amber};
+}
+
+.err {
+    --c: #{$red};
+}

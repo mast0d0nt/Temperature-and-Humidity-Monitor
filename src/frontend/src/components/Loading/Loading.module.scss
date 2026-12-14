@@ -1,0 +1,76 @@
+@use "../../styles/hacker" as *;
+
+.loading {
+    @include panel($green);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: min(100% - 32px, 420px);
+    margin: 48px auto;
+    padding: 18px 20px;
+    font-family: $font;
+    color: $green;
+}
+
+.text {
+    @include glow($green);
+    margin: 0;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    &::before {
+        content: "$ ";
+        color: $green-dim;
+    }
+}
+
+.cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1em;
+    margin-left: 4px;
+    vertical-align: -0.15em;
+    background: $green;
+    box-shadow: 0 0 8px $green;
+    animation: blink 1s steps(1) infinite;
+}
+
+.bar {
+    position: relative;
+    height: 6px;
+    overflow: hidden;
+    border: 1px solid $green-dim;
+}
+
+.fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 30%;
+    background: repeating-linear-gradient(90deg, $green 0 6px, transparent 6px 9px);
+    animation: scan 1.2s linear infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes scan {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(340%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cursor,
+    .fill {
+        animation: none;
+    }
+}

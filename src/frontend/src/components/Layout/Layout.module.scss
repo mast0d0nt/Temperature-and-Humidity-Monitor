@@ -1,0 +1,126 @@
+@use "../../styles/hacker" as *;
+
+.header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 24px;
+    padding: 12px max(16px, calc((100% - 1100px) / 2));
+    font-family: $font;
+    border-bottom: 1px solid $green-dim;
+    box-shadow: 0 6px 18px -12px $green;
+}
+
+.brand {
+    @include glow($green, 6px);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: $green;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+
+    &::before {
+        content: "~/";
+        color: $green-dim;
+        text-shadow: none;
+    }
+}
+
+.led {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: $green;
+    box-shadow: 0 0 8px $green;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.link {
+    position: relative;
+    padding: 6px 14px;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    color: $green-dim;
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+
+    &::before {
+        content: "./";
+        opacity: 0.6;
+    }
+
+    &:hover,
+    &:focus-visible {
+        color: $green;
+        border-color: $green-dim;
+        outline: none;
+    }
+}
+
+.active {
+    @include glow($green, 6px);
+    color: $green;
+    border-color: $green;
+    background: rgba($green, 0.1);
+    box-shadow: 0 0 12px rgba($green, 0.3), inset 0 0 10px rgba($green, 0.08);
+
+    // замість «./» показуємо курсор виконання
+    &::before {
+        content: "> ";
+        opacity: 1;
+    }
+
+    // «блимаючий» підкреслювач під активним пунктом
+    &::after {
+        content: "";
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: -1px;
+        height: 2px;
+        background: $green;
+        box-shadow: 0 0 8px $green;
+        animation: blink 1.2s steps(1) infinite;
+    }
+}
+
+@keyframes pulse {
+    50% {
+        opacity: 0.35;
+    }
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0.2;
+    }
+}
+
+@media (max-width: 560px) {
+    .nav {
+        width: 100%;
+    }
+
+    .link {
+        flex: 1 1 calc(50% - 6px);
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .led,
+    .active::after {
+        animation: none;
+    }
+}

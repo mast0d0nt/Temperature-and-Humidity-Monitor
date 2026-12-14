@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router";
+import { Layout } from "./components/Layout/Layout";
 import { Home } from "./pages/Home/Home";
 import { Measurements } from "./pages/Measurements/Measurements";
 import { Measurement } from "./pages/Measurement/Measurement";
@@ -9,14 +10,17 @@ import { NotFound } from "./pages/NotFound/NotFound";
 function App() {
   return (
     <>
-      <Routes>
-        <Route index element={<Home />} />
-        <Route path="/measurements" element={<Measurements />} />
-        <Route path="/measurements/:uuid" element={<Measurement />} />
-        <Route path="/config" element={<Config />} />
-        <Route path="/predict/:x?" element={<Predict />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      <Layout />
+      <section className="page">
+        <Routes>
+          <Route index element={<Home />} />
+          <Route path="/measurements" element={<Measurements />} />
+          <Route path="/measurements/:uuid" element={<Measurement />} />
+          <Route path="/config" element={<Config />} />
+          <Route path="/predict/:x?" element={<Predict />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </section>
     </>
   );
 };

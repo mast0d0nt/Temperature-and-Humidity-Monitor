@@ -1,0 +1,147 @@
+@use "../../styles/hacker" as *;
+
+.notFound {
+    @include panel($green);
+    width: min(100% - 32px, 560px);
+    margin: 48px auto;
+    padding: 30px;
+    font-family: $font;
+    color: $green;
+    text-align: center;
+}
+
+.code {
+    @include glow($green, 14px);
+    position: relative;
+    display: inline-block;
+    margin: 0;
+    font-size: clamp(64px, 18vw, 120px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.08em;
+
+    &::before,
+    &::after {
+        content: attr(data-text);
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+    }
+
+    &::before {
+        color: $red;
+        text-shadow: none;
+        animation: glitch-top 2.8s infinite steps(1);
+    }
+
+    &::after {
+        color: #38d6ff;
+        text-shadow: none;
+        animation: glitch-bottom 2.8s infinite steps(1);
+    }
+}
+
+.title {
+    margin: 12px 0 0;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+
+    &::before {
+        content: "> ";
+        color: $green-dim;
+    }
+}
+
+.path {
+    display: inline-block;
+    max-width: 100%;
+    margin: 14px 4px 20px;
+    padding: 4px 10px;
+    font-size: 13px;
+    color: #ffb3bb;
+    border: 1px dashed $red;
+    word-break: break-all;
+
+    &::before {
+        content: "GET ";
+        color: $red;
+    }
+}
+
+.link {
+    @include glow($green, 6px);
+    display: inline-block;
+    padding: 8px 18px;
+    color: $green;
+    text-decoration: none;
+    border: 1px solid $green;
+    margin: 4px;
+    transition: background 0.2s, color 0.2s;
+
+    &::before {
+        content: "$ ";
+        color: $green-dim;
+    }
+
+    &:hover,
+    &:focus-visible {
+        background: $green;
+        color: #021008;
+        text-shadow: none;
+        outline: none;
+
+        &::before {
+            color: #021008;
+        }
+    }
+}
+
+@keyframes glitch-top {
+
+    0%,
+    88%,
+    100% {
+        transform: translate(0);
+        clip-path: inset(0 0 100% 0);
+    }
+
+    90% {
+        transform: translate(-4px, 1px);
+        clip-path: inset(10% 0 55% 0);
+    }
+
+    94% {
+        transform: translate(3px, -1px);
+        clip-path: inset(40% 0 30% 0);
+    }
+}
+
+@keyframes glitch-bottom {
+
+    0%,
+    90%,
+    100% {
+        transform: translate(0);
+        clip-path: inset(100% 0 0 0);
+    }
+
+    92% {
+        transform: translate(4px, 1px);
+        clip-path: inset(60% 0 10% 0);
+    }
+
+    96% {
+        transform: translate(-3px, -1px);
+        clip-path: inset(25% 0 50% 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .code::before,
+    .code::after {
+        animation: none;
+        display: none;
+    }
+}
