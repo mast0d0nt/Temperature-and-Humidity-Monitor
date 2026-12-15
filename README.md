@@ -96,12 +96,18 @@ Starts Uvicorn via `uvicorn.run("src.server:app", reload=True)` and loads the li
 * **Path parameters:** `x` (`float`, constrained with `ge=0, le=50`).
 * **Behavior:** Runs `model_handler.predict(x)` and returns:
 
-  ```json
-  {
-    "provided_value": 20.0,
-    "predicted_value": 58.4
-  }
-  ```
+```json
+{
+  "provided_value": 20.0,
+  "predicted_value": 58.4
+}
+```
+
+---
+
+## License
+
+This project is licensed under the MIT license. See the `LICENSE` file in root directory for details.
 
 ---
 
