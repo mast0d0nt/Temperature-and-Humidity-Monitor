@@ -33,7 +33,7 @@ class DataCollector:
             database_manager.update_config(parsed_records_config)
             database_manager.write(parsed_records_list)
 
-            print(database_manager.read(5))
+            print(database_manager.read(10))
 
 
 if __name__ == "__main__":
