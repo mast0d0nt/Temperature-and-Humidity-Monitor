@@ -1,5 +1,6 @@
 import { Routes, Route } from "react-router";
 import { Layout } from "./components/Layout/Layout";
+import { MatrixIntro } from "./components/MatrixIntro/MatrixIntro";
 import { Home } from "./pages/Home/Home";
 import { Measurements } from "./pages/Measurements/Measurements";
 import { Measurement } from "./pages/Measurement/Measurement";
@@ -10,6 +11,7 @@ import { NotFound } from "./pages/NotFound/NotFound";
 function App() {
   return (
     <>
+      <MatrixIntro duration={3000} fadeDuration={900} />
       <Layout />
       <section className="page">
         <Routes>

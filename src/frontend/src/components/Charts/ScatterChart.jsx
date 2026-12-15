@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { formatTime } from "../../utils/stats";
 import styles from "./Charts.module.scss";
 
 const M = { top: 22, right: 14, bottom: 32, left: 38 };
@@ -18,6 +19,7 @@ export const ScatterChart = ({ points, line, marker }) => {
     const ref = useRef(null);
     const clipId = useId().replace(/:/g, "");
     const [width, setWidth] = useState(0);
+    const [hovered, setHovered] = useState(null);
 
     useEffect(() => {
         const el = ref.current;
@@ -76,28 +78,53 @@ export const ScatterChart = ({ points, line, marker }) => {
                         temperature, °C
                     </text>
 
-                    {points.map(([t, h, level], i) => (
-                        <circle
-                            key={i}
-                            cx={X(t)}
-                            cy={Y(h)}
-                            r="3.2"
-                            className={level === "WARNING" ? styles.dotWarn : styles.dot}
-                        />
-                    ))}
-
                     <line
                         x1={X(x0)} y1={Y(line.b + line.k * x0)}
                         x2={X(x1)} y2={Y(line.b + line.k * x1)}
+                        strokeDasharray="6 4"
                         clipPath={`url(#${clipId})`}
                         className={styles.line}
                     />
+
+                    {points.map(([t, h, level, ts], i) => {
+                        const cx = X(t);
+                        const cy = Y(h);
+                        const isActive = hovered?.index === i;
+
+                        return (
+                            <circle
+                                key={i}
+                                cx={cx}
+                                cy={cy}
+                                r={isActive ? "5" : "3.6"}
+                                className={`${level === "WARNING" ? styles.dotWarn : styles.dot} ${isActive ? styles.dotActive : ""}`}
+                                onMouseEnter={() => setHovered({ index: i, t, h, ts, x: cx, y: cy })}
+                                onMouseLeave={() => setHovered(null)}
+                            />
+                        );
+                    })}
 
                     {marker && (
                         <circle cx={X(marker[0])} cy={Y(marker[1])} r="7" className={styles.marker} />
                     )}
                 </svg>
             )}
+
+            {hovered && (
+                <div
+                    className={styles.tip}
+                    style={{
+                        left: `${Math.min(Math.max(hovered.x + 6, 72), Math.max(72, width - 72))}px`,
+                        top: `${Math.max(hovered.y - 4, 44)}px`,
+                    }}
+                >
+                    {hovered.ts && <div className={styles.tipTime}>{formatTime(hovered.ts)}</div>}
+                    <div>
+                        {hovered.t.toFixed(1)} °C · {hovered.h.toFixed(0)} %
+                    </div>
+                </div>
+            )}
+
             <div className={styles.legend}>
                 <span className={styles.keyInfo}>INFO</span>
                 <span className={styles.keyWarn}>WARNING</span>

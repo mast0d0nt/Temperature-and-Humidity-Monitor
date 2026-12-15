@@ -1,24 +1,71 @@
 @use "../../styles/hacker" as *;
 
 .notFound {
-    @include panel($green);
+    position: relative;
     width: min(100% - 32px, 560px);
     margin: 48px auto;
-    padding: 30px;
+    padding: 24px 28px;
     font-family: $font;
-    color: $green;
+    color: #9dffb8;
+    background: $panel;
+    border: 1px solid rgba($acid-rgb, 0.28);
+    border-radius: 2px;
+    box-shadow:
+        0 0 0 1px rgba($acid-rgb, 0.06),
+        0 0 30px -8px rgba($acid-rgb, 0.5),
+        inset 0 0 40px rgba(0, 255, 120, 0.05),
+        inset 0 1px 0 rgba($acid-rgb, 0.35);
     text-align: center;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        pointer-events: none;
+        border: 2px solid $acid;
+        filter: drop-shadow(0 0 4px $acid);
+    }
+
+    &::before {
+        top: -1px;
+        left: -1px;
+        border-right: 0;
+        border-bottom: 0;
+    }
+
+    &::after {
+        right: -1px;
+        bottom: -1px;
+        border-left: 0;
+        border-top: 0;
+    }
+
+    &:hover {
+        border-color: rgba($acid-rgb, 0.65);
+        box-shadow:
+            0 0 0 1px rgba($acid-rgb, 0.25),
+            0 0 42px -6px rgba($acid-rgb, 0.7),
+            inset 0 0 40px rgba(0, 255, 120, 0.06),
+            inset 0 1px 0 rgba($acid-rgb, 0.5);
+    }
 }
 
 .code {
-    @include glow($green, 14px);
     position: relative;
     display: inline-block;
     margin: 0;
-    font-size: clamp(64px, 18vw, 120px);
+    font-size: clamp(64px, 18vw, 112px);
     font-weight: 700;
     line-height: 1;
     letter-spacing: 0.08em;
+    color: $acid-hi;
+    text-shadow:
+        0 0 6px $acid,
+        0 0 18px rgba($acid-rgb, 0.75),
+        0 0 42px rgba($acid-rgb, 0.4);
 
     &::before,
     &::after {
@@ -26,6 +73,7 @@
         position: absolute;
         inset: 0;
         overflow: hidden;
+        pointer-events: none;
     }
 
     &::before {
@@ -35,21 +83,22 @@
     }
 
     &::after {
-        color: #38d6ff;
+        color: $cyan;
         text-shadow: none;
         animation: glitch-bottom 2.8s infinite steps(1);
     }
 }
 
 .title {
-    margin: 12px 0 0;
-    font-size: 15px;
-    letter-spacing: 0.1em;
+    margin: 14px 0 0;
+    font-size: 13px;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
+    color: $green-dim;
 
     &::before {
         content: "> ";
-        color: $green-dim;
+        color: $acid;
     }
 }
 
@@ -59,8 +108,9 @@
     margin: 14px 4px 20px;
     padding: 4px 10px;
     font-size: 13px;
-    color: #ffb3bb;
-    border: 1px dashed $red;
+    color: #ff9aa6;
+    background: rgba(2, 11, 5, 0.75);
+    border: 1px dashed rgba($red, 0.75);
     word-break: break-all;
 
     &::before {
@@ -70,14 +120,19 @@
 }
 
 .link {
-    @include glow($green, 6px);
     display: inline-block;
-    padding: 8px 18px;
-    color: $green;
-    text-decoration: none;
-    border: 1px solid $green;
     margin: 4px;
-    transition: background 0.2s, color 0.2s;
+    padding: 8px 18px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $acid;
+    text-decoration: none;
+    background: transparent;
+    border: 1px solid $acid;
+    box-shadow: 0 0 10px -2px rgba($acid-rgb, 0.5);
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
 
     &::before {
         content: "$ ";
@@ -86,13 +141,14 @@
 
     &:hover,
     &:focus-visible {
-        background: $green;
-        color: #021008;
+        background: $acid;
+        color: $ink;
         text-shadow: none;
+        box-shadow: 0 0 18px rgba($acid-rgb, 0.75);
         outline: none;
 
         &::before {
-            color: #021008;
+            color: $ink;
         }
     }
 }

@@ -1,11 +1,15 @@
 @use "../../styles/hacker" as *;
 
 .chart {
+    position: relative;
     width: 100%;
+    background: rgba(2, 11, 5, 0.85);
+    border: 1px solid #124d27;
+    padding: 6px;
 }
 
 .gl {
-    stroke: rgba($green, 0.12);
+    stroke: rgba(57, 255, 122, 0.15);
 }
 
 .tx {
@@ -14,24 +18,58 @@
 }
 
 .dot {
-    fill: rgba($green, 0.45);
+    fill: $cyan;
+    fill-opacity: 0.8;
+    cursor: pointer;
+    filter: drop-shadow(0 0 3px $cyan);
+    transition: r 0.12s ease;
 }
 
 .dotWarn {
-    fill: rgba($amber, 0.6);
+    fill: $red;
+    fill-opacity: 0.9;
+    cursor: pointer;
+    filter: drop-shadow(0 0 4px $red);
+    transition: r 0.12s ease;
+}
+
+.dotActive {
+    stroke: #9dffb8;
+    stroke-width: 1.5;
 }
 
 .line {
-    stroke: $amber;
+    stroke: $acid;
     stroke-width: 2;
-    filter: drop-shadow(0 0 4px $amber);
+    pointer-events: none;
+    filter: drop-shadow(0 0 4px $acid);
 }
 
 .marker {
     fill: none;
-    stroke: $cyan;
+    stroke: $amber;
     stroke-width: 2;
-    filter: drop-shadow(0 0 5px $cyan);
+    pointer-events: none;
+    filter: drop-shadow(0 0 5px $amber);
+}
+
+.tip {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    pointer-events: none;
+    z-index: 5;
+    padding: 4px 8px;
+    font: 11px/1.35 $font;
+    color: $acid-hi;
+    background: #020b05;
+    border: 1px solid $acid;
+    box-shadow: 0 0 12px rgba($acid-rgb, 0.45);
+    white-space: nowrap;
+}
+
+.tipTime {
+    color: $green-dim;
+    font-size: 10px;
 }
 
 .legend {
@@ -54,19 +92,19 @@
 }
 
 .keyInfo {
-    --c: #{$green};
-}
-
-.keyWarn {
-    --c: #{$amber};
-}
-
-.keyNow {
     --c: #{$cyan};
 }
 
-.keyLine {
+.keyWarn {
+    --c: #{$red};
+}
+
+.keyNow {
     --c: #{$amber};
+}
+
+.keyLine {
+    --c: #{$acid};
 
     &::before {
         border-radius: 1px;
@@ -78,16 +116,24 @@
     display: block;
     width: 100%;
     height: 90px;
+    background: #020b05;
+    border: 1px solid #124d27;
 }
 
 .sparkLine {
     fill: none;
-    stroke: $green;
+    stroke: $acid;
     stroke-width: 1.5;
     vector-effect: non-scaling-stroke;
-    filter: drop-shadow(0 0 3px $green);
+    filter: drop-shadow(0 0 3px $acid);
 }
 
 .sparkArea {
-    fill: rgba($green, 0.1);
+    fill: rgba($acid-rgb, 0.12);
+}
+
+.bounds {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: $green-dim;
 }

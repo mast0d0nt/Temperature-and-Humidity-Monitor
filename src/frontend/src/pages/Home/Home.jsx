@@ -80,7 +80,31 @@ export const Home = () => {
                     </p>
                 </Card>
 
-                <Card title="Sensor" span={4}>
+                <Card title="Data quality" span={4}>
+                    <div className={styles.quality}>
+                        <div className={styles.ring} style={{ "--p": stats.validShare }}>
+                            <b>{stats.validShare}%</b>
+                        </div>
+                        <div className={styles.sub}>
+                            <div>{stats.validCount} valid readings</div>
+                            <div>{stats.invalidCount} failed reads</div>
+                        </div>
+                    </div>
+                </Card>
+                <Card title="Dew point" span={4}>
+                    <p className={styles.value}>
+                        {stats.dewPoint != null ? stats.dewPoint.toFixed(1) : "—"}<small>°C</small>
+                    </p>
+                    <p className={styles.sub}>from the last valid reading</p>
+                </Card>
+                <Card title="Comfort" span={4}>
+                    <p className={styles.value}>{stats.comfort}</p>
+                    <p className={styles.sub}>
+                        {latest.temperature.toFixed(1)} °C · {latest.humidity.toFixed(1)} %
+                    </p>
+                </Card>
+
+                <Card title="Sensor" span={4} link={{ to: "/config", label: "Config" }}>
                     <dl className={styles.dl}>
                         <dt>Model</dt><dd>DHT11</dd>
                         <dt>Board</dt><dd>UNO R3 CH340</dd>
@@ -99,7 +123,6 @@ export const Home = () => {
                         </svg>
                         <p className={styles.sub}>DATA line pull-up resistor, 10 kΩ</p>
                     </div>
-                    <p className={styles.sub}>DATA line pull-up resistor, 10 kΩ</p>
                 </Card>
                 <Card title="Sampling interval" span={4}>
                     <FallingRuler />
@@ -115,9 +138,13 @@ export const Home = () => {
                     </dl>
                 </Card>
 
-                <Card title="Temperature timeline" span={12}>
-                    <Sparkline values={stats.temps} />
+                <Card title="Temperature timeline" span={6}>
+                    <Sparkline values={stats.temps} color="#ffe600" unit="°C" />
                     <p className={styles.sub}>{stats.temps.length} valid points</p>
+                </Card>
+                <Card title="Humidity timeline" span={6}>
+                    <Sparkline values={stats.hums} color="#00ffc8" unit="%" />
+                    <p className={styles.sub}>{stats.hums.length} valid points</p>
                 </Card>
             </div>
         </>

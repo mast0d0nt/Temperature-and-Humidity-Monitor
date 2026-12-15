@@ -1,0 +1,261 @@
+@use "../../styles/hacker" as *;
+
+.topBar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.heading {
+    margin: 0;
+    font-family: $font;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $acid-hi;
+    text-shadow: 0 0 10px rgba($acid-rgb, 0.45);
+
+    &::before {
+        content: "# ";
+        color: $acid;
+    }
+}
+
+.backLink {
+    padding: 6px 12px;
+    font-family: $font;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $acid;
+    text-decoration: none;
+    border: 1px solid rgba($acid-rgb, 0.35);
+    border-radius: 2px;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+
+    &::before {
+        content: "$ ";
+        color: $green-dim;
+    }
+
+    &:hover,
+    &:focus-visible {
+        background: $acid;
+        border-color: $acid;
+        color: $ink;
+        outline: none;
+
+        &::before {
+            color: $ink;
+        }
+    }
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+
+    >* {
+        grid-column: span 12;
+    }
+
+    @media (min-width: 768px) {
+
+        > :nth-child(1),
+        > :nth-child(2),
+        > :nth-child(3) {
+            grid-column: span 4;
+        }
+    }
+}
+
+.grid.centered400, .grid.centered404, .grid.centered500, .grid.centered502 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    >* {
+        width: 100%;
+        max-width: 560px;
+    }
+}
+
+.metric {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: $acid-hi;
+    text-shadow: 0 0 12px rgba($acid-rgb, 0.55);
+}
+
+.unit {
+    margin-left: 6px;
+    font-size: 15px;
+    font-weight: 400;
+    color: $green-dim;
+}
+
+.statusRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: $acid-hi;
+}
+
+.levelText {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.sub {
+    margin: 8px 0 0;
+    font-size: 12px;
+    color: $green-dim;
+}
+
+.details {
+    margin: 0;
+    display: grid;
+    gap: 8px;
+}
+
+.detailRow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed rgba($acid-rgb, 0.16);
+    font-size: 13px;
+
+    &:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+    }
+
+    dt {
+        color: $green-dim;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-size: 12px;
+    }
+
+    dd {
+        margin: 0;
+        color: $acid-hi;
+        word-break: break-all;
+    }
+}
+
+.mono {
+    font-family: $font;
+}
+
+.errorCard {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.errorStatus {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: $red;
+    text-shadow: 0 0 12px rgba($red, 0.45);
+}
+
+.errorMessage {
+    margin: 0;
+    font-size: 14px;
+    color: #ff9aa6;
+}
+
+.errorTarget {
+    margin: 0;
+    font-size: 12px;
+    color: $green-dim;
+    word-break: break-all;
+
+    code {
+        color: $acid-hi;
+        font-family: $font;
+    }
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.btnPrimary,
+.btnGhost {
+    padding: 8px 14px;
+    font-family: $font;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btnPrimary {
+    color: $ink;
+    background: $acid;
+    border: 1px solid $acid;
+
+    &:hover,
+    &:focus-visible {
+        background: $acid-hi;
+        border-color: $acid-hi;
+        outline: none;
+    }
+}
+
+.btnGhost {
+    color: $green-dim;
+    background: transparent;
+    border: 1px solid rgba($acid-rgb, 0.35);
+
+    &:hover,
+    &:focus-visible {
+        color: $acid;
+        border-color: $acid;
+        outline: none;
+    }
+}
+
+@media (min-width: 742px) {
+    .grid {
+        >* {
+            justify-self: center;
+            width: 100%;
+            max-width: 720px;
+        }
+    }
+
+    .errorCard {
+        align-items: center;
+        text-align: center;
+    }
+
+    .actions {
+        justify-content: center;
+    }
+}

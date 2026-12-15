@@ -1,0 +1,112 @@
+@use "../../styles/hacker" as *;
+
+.heading {
+    margin: 0 0 14px;
+    font-family: $font;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $acid-hi;
+    text-shadow: 0 0 10px rgba($acid-rgb, 0.45);
+
+    &::before {
+        content: "# ";
+        color: $acid;
+    }
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+}
+
+.searchForm {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+}
+
+.input {
+    flex: 1 1 280px;
+    min-width: 0;
+    padding: 8px 12px;
+    font-family: $font;
+    font-size: 13px;
+    color: $acid-hi;
+    background: rgba(2, 11, 5, 0.85);
+    border: 1px solid rgba($acid-rgb, 0.35);
+    border-radius: 2px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &::placeholder {
+        color: rgba($green-dim, 0.65);
+    }
+
+    &:focus {
+        border-color: $acid;
+        box-shadow: 0 0 12px -2px rgba($acid-rgb, 0.55);
+    }
+}
+
+.btn,
+.btnGhost {
+    padding: 8px 14px;
+    font-family: $font;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.btn {
+    color: $ink;
+    background: $acid;
+    border: 1px solid $acid;
+    box-shadow: 0 0 12px -2px rgba($acid-rgb, 0.6);
+
+    &:hover,
+    &:focus-visible {
+        background: $acid-hi;
+        border-color: $acid-hi;
+        outline: none;
+    }
+}
+
+.btnGhost {
+    color: $green-dim;
+    background: transparent;
+    border: 1px solid rgba($acid-rgb, 0.3);
+
+    &:hover,
+    &:focus-visible {
+        color: $acid;
+        border-color: $acid;
+        outline: none;
+    }
+}
+
+.sub {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: $green-dim;
+}
+
+.errorText {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: #ff9aa6;
+
+    &::before {
+        content: "! ";
+        color: $red;
+    }
+}

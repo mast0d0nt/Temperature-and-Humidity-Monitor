@@ -13,25 +13,27 @@
         padding: 6px 8px;
         text-align: left;
         font-size: 11px;
-        letter-spacing: 0.1em;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: $green-dim;
-        border-bottom: 1px solid $green-dim;
+        color: $acid;
+        text-shadow: 0 0 8px rgba($acid-rgb, 0.5);
+        border-bottom: 1px solid #124d27;
     }
 
     td {
         padding: 7px 8px;
         white-space: nowrap;
-        border-bottom: 1px dashed rgba($green, 0.2);
+        border-bottom: 1px dashed rgba(57, 255, 122, 0.2);
         font-variant-numeric: tabular-nums;
     }
 
     tbody tr:hover {
-        background: rgba($green, 0.07);
+        background: rgba($acid-rgb, 0.06);
+        box-shadow: inset 2px 0 0 $acid;
     }
 
     a {
-        color: $green;
+        color: $cyan;
     }
 }
 

@@ -1,20 +1,29 @@
-$font: "JetBrains Mono", "Fira Code", ui-monospace, Consolas, monospace;
-$green: #39ff88;
-$green-dim: #1f9d55;
-$red: #ff4d5e;
-$panel: rgba(2, 16, 8, 0.72);
-$amber: #ffb020;
-$cyan: #38d6ff;
+$font: "Fira Code", "JetBrains Mono", ui-monospace, Consolas, monospace;
+$green: #39ff7a;
+$green-dim: #4fae6e;
+$red: #ff3d6e;
+$panel: linear-gradient(160deg, #08240f 0%, #030f07 60%, #06170b 100%);
+$amber: #ffe600;
+$cyan: #00ffc8;
+$acid: #b6ff00;
+$acid-hi: #d4ff3a;
+$acid-rgb: rgb(182, 255, 0);
+$ink: #041006;
 
 @mixin glow($c, $s: 8px) {
-    text-shadow: 0 0 $s $c;
+    text-shadow:
+        0 0 6px rgba($acid-rgb, 0.7),
+        0 0 $s rgba($c, 0.55);
 }
 
 @mixin panel($c) {
-    background:
-        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px),
-        $panel;
-    border: 1px solid $c;
-    border-radius: 4px;
-    box-shadow: 0 0 14px rgba($c, 0.25), inset 0 0 18px rgba($c, 0.06);
+    position: relative;
+    background: $panel;
+    border: 1px solid rgba($acid-rgb, 0.28);
+    border-radius: 2px;
+    box-shadow:
+        0 0 0 1px rgba($acid-rgb, 0.06),
+        0 0 30px -8px rgba($acid-rgb, 0.5),
+        inset 0 0 40px rgba(0, 255, 120, 0.05),
+        inset 0 1px 0 rgba($acid-rgb, 0.35);
 }

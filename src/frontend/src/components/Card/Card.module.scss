@@ -1,6 +1,7 @@
 @use "../../styles/hacker" as *;
 
 .card {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -8,27 +9,67 @@
     min-width: 0;
     padding: 16px;
     font-family: $font;
-    color: $green;
-    background: linear-gradient(180deg, rgba($green, 0.06), transparent 45%), $panel;
-    border: 1px solid rgba($green, 0.3);
-    border-radius: 14px;
-    box-shadow: 0 10px 28px -16px rgba($green, 0.5);
+    color: #9dffb8;
+    background: $panel;
+    border: 1px solid rgba($acid-rgb, 0.28);
+    border-radius: 2px;
+    box-shadow:
+        0 0 0 1px rgba($acid-rgb, 0.06),
+        0 0 30px -8px rgba($acid-rgb, 0.5),
+        inset 0 0 40px rgba(0, 255, 120, 0.05),
+        inset 0 1px 0 rgba($acid-rgb, 0.35);
     transition: border-color 0.2s, box-shadow 0.2s;
 
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        pointer-events: none;
+        border: 2px solid $acid;
+        filter: drop-shadow(0 0 4px $acid);
+    }
+
+    &::before {
+        top: -1px;
+        left: -1px;
+        border-right: 0;
+        border-bottom: 0;
+    }
+
+    &::after {
+        right: -1px;
+        bottom: -1px;
+        border-left: 0;
+        border-top: 0;
+    }
+
     &:hover {
-        border-color: rgba($green, 0.8);
-        box-shadow: 0 0 20px rgba($green, 0.25);
+        border-color: rgba($acid-rgb, 0.65);
+        box-shadow:
+            0 0 0 1px rgba($acid-rgb, 0.25),
+            0 0 42px -6px rgba($acid-rgb, 0.7),
+            inset 0 0 40px rgba(0, 255, 120, 0.06),
+            inset 0 1px 0 rgba($acid-rgb, 0.5);
     }
 }
 
 .warn {
-    background: linear-gradient(180deg, rgba($amber, 0.07), transparent 45%), $panel;
-    border-color: rgba($amber, 0.5);
-    box-shadow: 0 10px 28px -16px rgba($amber, 0.5);
+    border-color: rgba($amber, 0.55);
+    box-shadow:
+        0 0 28px -8px rgba($amber, 0.35),
+        inset 0 0 32px rgba($amber, 0.05);
+
+    &::before,
+    &::after {
+        border-color: $amber;
+        filter: drop-shadow(0 0 4px $amber);
+    }
 
     &:hover {
         border-color: $amber;
-        box-shadow: 0 0 20px rgba($amber, 0.25);
+        box-shadow: 0 0 36px -6px rgba($amber, 0.55);
     }
 
     .title,
@@ -39,13 +80,20 @@
 
 .title {
     margin: 0;
+    padding-bottom: 4px;
     font-size: 12px;
+    font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: $green-dim;
+    color: $acid;
+    text-shadow: 0 0 8px rgba($acid-rgb, 0.5);
+    border-bottom: 1px solid transparent;
+    border-image: linear-gradient(90deg, $acid, rgba($acid-rgb, 0)) 1;
 
     &::before {
-        content: "// ";
+        content: "[+] ";
+        color: $green-dim;
+        text-shadow: none;
     }
 }
 
@@ -56,9 +104,9 @@
 
 .link {
     align-self: flex-start;
-    color: $green;
+    color: $acid;
     text-decoration: none;
-    border-bottom: 1px dashed currentColor;
+    border-bottom: 1px dashed rgba($acid-rgb, 0.6);
 
     &::before {
         content: "> ";
@@ -66,7 +114,7 @@
 
     &:hover,
     &:focus-visible {
-        @include glow($green, 6px);
+        @include glow($acid, 10px);
         outline: none;
     }
 }
