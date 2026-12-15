@@ -1,39 +1,53 @@
-# Climate Monitor — Frontend
+# Temperature and Humidity Monitor (Climate Monitor) — Frontend
 
-Frontend application built with **React**, **React Router**, **Vite**, and **SCSS**, styled around a dark hacker HUD palette (`#010a04`, `#39ff7a`, `#b6ff00`) and monospace typography (`Fira Code` / `JetBrains Mono`).
-
----
-
-## Running the Frontend
-
-Run commands from the React directory (`src/frontend`):
-
-```bash
-npm install
-npm run dev
-```
-
-Make sure the FastAPI backend is running separately from the project root:
-
-```bash
-python -m src.server
-```
+React + Vite + SCSS client application styled with a dark hacker HUD theme.
 
 ---
 
-## Pages & Features
+## Project Structure
 
-* **`/` (`Home`)** — Climate dashboard with metric cards, charts, and measurements table; the `<canvas>` `MatrixIntro` animation plays once per session and does not replay across SPA route transitions.
-* **`/measurements` (`Measurements`)** — Loads measurements from `/api/measurements`, filters records by UUID query, and opens individual measurement views.
-* **`/measurements/:uuid` (`Measurement`)** — Displays a single record (`/api/measurements/{uuid}`), computed metrics (such as dew point and comfort level via `src/utils/stats.js`), metadata, and dedicated handling for **`400`** and **`404`** responses.
-* **`/config` (`Config`)** — Displays `/api/config` settings in both a structured view and a Raw JSON view.
-* **`/predict` (and `/predict/:x` if routed)** — Interactive prediction interface for `/api/predict/{x}` supporting values in `[0, 50]` via number input, slider, and presets.
-* **Fallback (`NotFound`)** — Displays the unmatched path and a navigation link back to the app root.
+* `src/main.jsx` — Application entry point and router setup.
+* `src/pages/` — Route views (`Home`, `Measurements`, `Measurement`, `Config`, `Predict`, `NotFound`).
+* `src/components/` — Reusable UI and HUD components (`MatrixIntro`, charts, cards, tables, layout elements).
+* `src/hooks/` — Custom hooks, including `useApi.js` for API requests and state handling.
+* `src/utils/` — Helper utilities, including `stats.js` for derived metrics (such as dew point and comfort level).
+* `src/styles/` — Global SCSS stylesheets.
 
 ---
 
-## Error Handling
+## Components
 
-* **`FetchError`** — Shown when API requests fail or network errors occur.
-* **`400` and `404` on `Measurement`** — Displays HTTP status, backend `detail.error` text, requested UUID, and context distinguishing an invalid UUID length (`400`) from a missing database record (`404`).
-* **Input validation** — Guards against empty UUID submissions and out-of-range (`< 0` or `> 50`) prediction inputs.
+* `Card` (`Card.jsx`) — Reusable card container for metrics and UI blocks.
+* `ScatterChart` (`Charts/ScatterChart.jsx`) — Scatter chart visualization for temperature and humidity data.
+* `Sparkline` (`Charts/Sparkline.jsx`) — Compact inline trend sparkline chart.
+* `FallingRuler` (`FallingRuler.jsx`) — Animated ruler/scale HUD visual element.
+* `FetchError` (`FetchError.jsx`) — Error display component for failed API/network requests.
+* `Layout` (`Layout.jsx`) — Shared page shell and navigation/frame layout.
+* `Led` (`Led.jsx`) — Status indicator LED component.
+* `Loading` (`Loading.jsx`) — Loading state indicator.
+* `MatrixIntro` (`MatrixIntro.jsx`) — `<canvas>` matrix intro animation.
+* `MeasurementsTable` (`MeasurementsTable.jsx`) — Tabular view of measurement records.
+
+---
+
+## Pages
+
+* `/` (`Home`) — Overview dashboard with metrics, charts, and recent measurements.
+* `/measurements` (`Measurements`) — Measurements list with UUID filtering.
+* `/measurements/:uuid` (`Measurement`) — Single measurement details, computed metrics, and `400`/`404` error states.
+* `/config` (`Config`) — System configuration (structured and raw JSON).
+* `/predict` (and `/predict/:x`) — Interactive model prediction page (`[0, 50]`).
+* `*` (`NotFound`) — Fallback page for unmatched routes.
+
+---
+
+## API Endpoints Used
+
+* `GET /api/measurements` — Fetches measurement records (`limit` supported by backend).
+* `GET /api/measurements/{uuid}` — Fetches a single measurement by UUID.
+* `GET /api/config` — Fetches current threshold configuration.
+* `GET /api/predict/{x}` — Requests a prediction for input `x` in `[0, 50]`.
+
+---
+
+*2026, author: mast0d0nt*
