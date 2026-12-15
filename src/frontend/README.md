@@ -17,6 +17,7 @@ React + Vite + SCSS client application styled with a dark hacker HUD theme.
 
 ## Components
 
+* `App` (`src/App.jsx`) — Root application component wiring routes and layout.
 * `Card` (`Card.jsx`) — Reusable card container for metrics and UI blocks.
 * `ScatterChart` (`Charts/ScatterChart.jsx`) — Scatter chart visualization for temperature and humidity data.
 * `Sparkline` (`Charts/Sparkline.jsx`) — Compact inline trend sparkline chart.
