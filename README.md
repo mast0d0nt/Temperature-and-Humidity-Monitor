@@ -21,7 +21,9 @@ Climate monitoring web application featuring a **FastAPI** backend and a **React
 
 ## Step-by-Step Commands
 
-> **Important:** Run each service from its own directory so Python module imports and frontend dev/proxy paths resolve properly. **Make sure you connected the board (e.g., Arduino UNO R3, ESP32-S3 etc.) before running the data collector.**
+> **Important:** Run each service from its own directory so Python module imports and frontend dev/proxy paths resolve properly. **You can control the data flow in one of the following ways:**
+> * Connect the board (e.g., Arduino UNO R3, ESP32-S3 etc.) before running the data collector.
+> * If you don't want to connect a board or don't have one, you can use predefined data: `src/databases/measurements.sqlite3` database and `src/ml/models/linear_regression.joblib` model.
 
 ### 1. Data Collection (from the project root directory)
 

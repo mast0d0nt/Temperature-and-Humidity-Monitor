@@ -1,6 +1,7 @@
 from .serial_manager import SerialManager
 from .data_parser import DataParser
 from .database_manager import DatabaseManager
+from src.ml.linear_regression import LinearRegressionHandler
 
 import argparse
 import pathlib
@@ -32,6 +33,22 @@ class DataCollector:
         with DatabaseManager(args.db_path) as database_manager:
             database_manager.update_config(parsed_records_config)
             database_manager.write(parsed_records_list)
+
+            records_count = database_manager.count()
+            print(f"Total records in database: {records_count}")
+
+            if records_count > 0 and records_count % 50 == 0:
+                all_records = database_manager.read()
+
+                try:
+                    model_handler = LinearRegressionHandler()
+                    model_handler.load_data(all_records)
+                    model_handler.preprocess()
+                    model_handler.fit()
+                    model_handler.save_model(overwrite=True)
+                except ValueError:
+                    print(f"Number of samples (measurements) is low - it's lower than required minimum ({model_handler._min_samples})!")
+                    raise
 
             print(database_manager.read(10))
 
