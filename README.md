@@ -21,14 +21,14 @@ Climate monitoring web application featuring a **FastAPI** backend and a **React
 
 ## Step-by-Step Commands
 
-> **Important:** Run each service from its own directory so Python module imports and frontend dev/proxy paths resolve properly. **You can control the data flow in one of the following ways:**
-> * Connect the board (e.g., Arduino UNO R3, ESP32-S3 etc.) before running the data collector.
+> **Important:** Run each service from the directory indicated in its heading so Python module imports and frontend dev/proxy paths resolve properly. **You can control the data flow in one of the following ways:**
+> * Connect the board (e.g., Arduino UNO R3, ESP32-S3 (flashed with compatible serial output and wired for its pinout/3.3V logic) etc.) before running the data collector.
 > * If you don't want to connect a board or don't have one, you can use predefined data: `src/databases/measurements.sqlite3` database and `src/ml/models/linear_regression.joblib` model.
 
 ### 1. Data Collection (from the project root directory)
 
 ```bash
-python -m src.utilities.data_collector -p <PORT> [-b 9600] [-t 3] [-d <DB_PATH>]
+python -m src.utilities.data_collector -p <PORT> [-b 9600] [-t 3] [-d <DB_PATH>] [-m <MODEL_PATH>]
 ```
 
 ### 2. Backend (from the project root directory)
@@ -51,20 +51,22 @@ npm run dev
 
 ### Data Collection Pipeline (`src.utilities.data_collector`)
 
-Runs `DataCollector.collect()` via `MonitorParser` along the pipeline: `SerialManager` (`src/utilities/serial_manager.py`) -> `DataParser` (`src/utilities/data_parser.py`) -> `DatabaseManager` (`src/utilities/database_manager.py`). Updates `config`, writes parsed measurement records, and prints the 10 latest records from the database.
+Runs `DataCollector.collect()` via `MonitorParser` along the pipeline: `SerialManager` (`src/utilities/serial_manager.py`) -> `DataParser` (`src/utilities/data_parser.py`) -> `DatabaseManager` (`src/utilities/database_manager.py`) -> `LinearRegressionHandler` (`src/ml/linear_regression.py`). Updates `config`, writes parsed measurement records, trains and saves the linear regression model once `records // 50 (milestone) > 0`, and prints 10 latest records from the database.
 
 **CLI arguments:**
 
 * `-p`, `--port` (`str`, **required**) — Serial port for the board (e.g., `/dev/ttyUSB0` or `COM5`).
 * `-b`, `--baudrate` (`int`, default: `9600`) — Serial baudrate for the board.
 * `-t`, `--timeout` (`float`, default: `3`) — Serial read timeout in seconds.
-* `-d`, `--db-path` (`pathlib.Path`, default: `DatabaseManager.DEFAULT_DB_PATH`, i.e., `src/databases/measurements.local.sqlite3`; can be changed to a global, prepared `src/databases/measurements.sqlite3`) — Path to the SQLite database file for writing records.
+* `-d`, `--db-path` (`pathlib.Path`, default: `DatabaseManager.DEFAULT_DB_PATH`, i.e., `src/databases/measurements.sqlite3`; can be changed to any other valid one) — Path to the SQLite database file for writing records.
+* `-m`, `--model-path` (`pathlib.Path`, default: `LinearRegressionHandler.DEFAULT_MODEL_PATH`, i.e., `src/ml/models/linear_regression.joblib`; can be changed to any other valid one) — Path to the `.joblib` model file for loading, prediction, visualization, and saving records.
 
 **Stages & errors handling:**
 
 * **`SerialManager` (`src/utilities/serial_manager.py`)** — Opens the serial port (`pyserial`), reads lines up to `100` records, stops after `5` consecutive empty lines with `TimeoutError`, and catches `serial.SerialException` (port configuration/open failure), `ValueError` (out-of-range parameter), and `KeyboardInterrupt` (user stop).
 * **`DataParser` (`src/utilities/data_parser.py`)** — Splits `|`-delimited `raw` lines by record level (`CONFIG`, `INFO`, `WARNING`, `ERROR`), extracts threshold config (`MIN_TEMPERATURE_OK`, `MAX_TEMPERATURE_OK`, `MIN_HUMIDITY_OK`, `MAX_HUMIDITY_OK`) and processed records; catches `KeyError`, `IndexError`, `ValueError` and `KeyboardInterrupt` (all with 1- or 2-second pause before re-raising/termination).
 * **`DatabaseManager` (`src/utilities/database_manager.py`)** — Initializes `measurements` and `config` SQLite tables, upserts (inserts and updates) config pairs via `update_config`, inserts parsed records via `write`, and provides `read`, `read_one`, and `read_config`.
+* **`LinearRegressionHandler` (`src/ml/linear_regression.py`)** — Loads measurements, preprocesses data, fits a linear regression model, saves/loads `.joblib` model artifacts (`load_model`, `save_model` with path validation, parent directory creation, and overwrite protection), and handles `ValueError` when the number of samples is below `_min_samples` or `FileExistsError` when saving over an existing file without `overwrite=True`.
 
 ### Backend (`src.server`)
 

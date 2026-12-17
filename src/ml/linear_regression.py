@@ -10,7 +10,8 @@ import joblib
 class LinearRegressionHandler:
     DEFAULT_MODEL_PATH = pathlib.Path(__file__).resolve().parent / "models" / "linear_regression.joblib"
 
-    def __init__(self):
+    def __init__(self, path = DEFAULT_MODEL_PATH):
+        self._path = path
         self._loaded_data = None
         self._preprocessed_data = None
         self._model = None
@@ -142,17 +143,19 @@ class LinearRegressionHandler:
         plt.show()
 
 
-    def load_model(self, path: str | pathlib.Path = DEFAULT_MODEL_PATH):
-        if not isinstance(path, (str, pathlib.Path)):
+    def load_model(self, path: str | pathlib.Path | None = None):
+        target_path = path or self._path
+
+        if not isinstance(target_path, (str, pathlib.Path)):
             raise TypeError("Path should be provided as string or Path object (pathlib.Path)!")
         
-        if not isinstance(path, pathlib.Path):
-            path = pathlib.Path(path)
+        if not isinstance(target_path, pathlib.Path):
+            target_path = pathlib.Path(target_path)
 
-        if not path.is_file():
-            raise FileNotFoundError(f"Model file not found ({path})!")
+        if not target_path.is_file():
+            raise FileNotFoundError(f"Model file not found ({target_path})!")
 
-        payload = joblib.load(path)
+        payload = joblib.load(target_path)
 
         if not (isinstance(payload, tuple) and len(payload) == 2):
             raise TypeError("Expected (model, x_range) format, got another one.")
@@ -177,16 +180,22 @@ class LinearRegressionHandler:
         return self._model
 
     
-    def save_model(self, path: str | pathlib.Path = DEFAULT_MODEL_PATH, overwrite: bool = False):
+    def save_model(self, path: str | pathlib.Path | None = None, overwrite: bool = False):
         self._require(self._model, "Model has not yet been fitted!")
         self._require(self._preprocessed_data, "Model was loaded from a file. Saving is allowed only for models trained with this handler.")
 
-        path = pathlib.Path(path)
+        target_path = path or self._path
 
-        if path.exists() and not overwrite:
-            raise FileExistsError(f"Model file already exists. Pass \"overwrite=True\" to replace it with new one.")
+        if not isinstance(target_path, (str, pathlib.Path)):
+            raise TypeError("Path should be provided as string or Path object (pathlib.Path)!")
         
-        path.parent.mkdir(parents=True, exist_ok=True)
-        joblib.dump((self._model, self._trained_range), path)
+        if not isinstance(target_path, pathlib.Path):
+            target_path = pathlib.Path(target_path)
 
-        return path
+        if target_path.exists() and not overwrite:
+            raise FileExistsError(f"Model file already exists ({target_path}). Pass \"overwrite=True\" to replace it with new one.")
+        
+        target_path.parent.mkdir(parents=True, exist_ok=True)
+        joblib.dump((self._model, self._trained_range), target_path)
+
+        return target_path

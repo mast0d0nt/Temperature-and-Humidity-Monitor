@@ -18,6 +18,7 @@ class DataCollector:
         parser.add_argument("-b", "--baudrate", default=9600, help="set baudrate for board", type=int)
         parser.add_argument("-t", "--timeout", default=3, help="set timeout for board", type=float)
         parser.add_argument("-d", "--db-path", help="set database path for writing records", default=DatabaseManager.DEFAULT_DB_PATH, type=pathlib.Path)
+        parser.add_argument("-m", "--model-path", help="set model path for loading/prediction/visualization", default=LinearRegressionHandler.DEFAULT_MODEL_PATH, type=pathlib.Path)
 
         args = parser.parse_args()
 
@@ -37,17 +38,19 @@ class DataCollector:
             records_count = database_manager.count()
             print(f"Total records in database: {records_count}")
 
-            if records_count > 0 and records_count % 50 == 0:
+            milestone = records_count // 50
+
+            if milestone > 0:
                 all_records = database_manager.read()
 
                 try:
-                    model_handler = LinearRegressionHandler()
+                    model_handler = LinearRegressionHandler(args.model_path)
                     model_handler.load_data(all_records)
                     model_handler.preprocess()
                     model_handler.fit()
                     model_handler.save_model(overwrite=True)
                 except ValueError:
-                    print(f"Number of samples (measurements) is low - it's lower than required minimum ({model_handler._min_samples})!")
+                    print(f"Number of samples (measurements) is low - it's lower than required minimum ({LinearRegressionHandler()._min_samples})!")
                     raise
 
             print(database_manager.read(10))
