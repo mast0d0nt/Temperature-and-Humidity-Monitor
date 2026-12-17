@@ -50,6 +50,16 @@ class DatabaseManager:
                 VALUES (?, ?)
             """, config)
 
+    def count(self):
+        cursor = self._connection.cursor()
+        cursor.execute("""
+            SELECT COUNT(*) FROM measurements
+        """)
+        rows_count_raw = cursor.fetchone()
+        rows_count = int(rows_count_raw[0]) if rows_count_raw else 0
+
+        return rows_count
+
     def read(self, limit: int | None = None):
         cursor = self._connection.cursor()
         if limit is None:
