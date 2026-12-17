@@ -51,7 +51,7 @@ npm run dev
 
 ### Data Collection Pipeline (`src.utilities.data_collector`)
 
-Runs `DataCollector.collect()` via `MonitorParser` along the pipeline: `SerialManager` (`src/utilities/serial_manager.py`) -> `DataParser` (`src/utilities/data_parser.py`) -> `DatabaseManager` (`src/utilities/database_manager.py`) -> `LinearRegressionHandler` (`src/ml/linear_regression.py`). Updates `config`, writes parsed measurement records, trains and saves the linear regression model once `records // 50 (milestone) > 0`, and prints 10 latest records from the database.
+Runs `DataCollector.collect()` via `MonitorParser` along the pipeline: `SerialManager` (`src/utilities/serial_manager.py`) -> `DataParser` (`src/utilities/data_parser.py`) -> `DatabaseManager` (`src/utilities/database_manager.py`) -> `LinearRegressionHandler` (`src/ml/linear_regression.py`). Updates `config`, writes parsed measurement records, trains and saves the linear regression model with prediction graph once `records // 50 (milestone) > 0`, and prints 10 latest records from the database.
 
 **CLI arguments:**
 

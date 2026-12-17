@@ -49,6 +49,7 @@ class DataCollector:
                     model_handler.preprocess()
                     model_handler.fit()
                     model_handler.save_model(overwrite=True)
+                    model_handler.visualize(save_fig=True)
                 except ValueError:
                     print(f"Number of samples (measurements) is low - it's lower than required minimum ({LinearRegressionHandler()._min_samples})!")
                     raise

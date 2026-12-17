@@ -111,7 +111,7 @@ class LinearRegressionHandler:
         return y.tolist()
 
 
-    def visualize(self, save_fig: bool = False):
+    def visualize(self, save_fig: bool = False, show: bool = False):
         self._require(self._model, "Model has not yet been fitted or loaded from a file!")
 
         plt.figure()
@@ -126,7 +126,7 @@ class LinearRegressionHandler:
 
         y_pred_all = self.predict(X)
 
-        plt.scatter(X, y_pred_all, color="blue", label="Predicted data")
+        plt.plot(X, y_pred_all, color="blue", label="Predicted data")
         plt.title("Linear regression (temperature vs humidity)")
         plt.xlabel("Temperature (°C)")
         plt.ylabel("Humidity (%)")
@@ -140,7 +140,10 @@ class LinearRegressionHandler:
             timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
             plt.savefig(graphs_dir / f"linear_regression_{timestamp}.png")
 
-        plt.show()
+        if show:
+            plt.show()
+        else:
+            plt.close()
 
 
     def load_model(self, path: str | pathlib.Path | None = None):
