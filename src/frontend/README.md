@@ -1,4 +1,4 @@
-# Temperature and Humidity Monitor (Climate Monitor) — Frontend
+# Temperature and Humidity Monitor (Climate Monitor) - Frontend
 
 React + Vite + SCSS client application styled with a dark hacker HUD theme.
 
