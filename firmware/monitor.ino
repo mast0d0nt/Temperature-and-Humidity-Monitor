@@ -1,16 +1,15 @@
-// REVISION №5
+// REVISION №6
 
 // DIFFERENT ENTITIES DECLARATION (PINS, PARAMETERS RANGES, STRUCTURES ETC.)
 
 #include <DHT.h>
 
 const int SENSOR_PIN = 2;
-const int BUZZER_PIN = 3;
 
-const int LED_PIN_TEMPERATURE_HIGH = 4;
-const int LED_PIN_TEMPERATURE_LOW = 5;
-const int LED_PIN_HUMIDITY_HIGH = 6;
-const int LED_PIN_HUMIDITY_LOW = 7;
+const int LED_PIN_TEMPERATURE_HIGH = 3;
+const int LED_PIN_TEMPERATURE_LOW = 4;
+const int LED_PIN_HUMIDITY_HIGH = 5;
+const int LED_PIN_HUMIDITY_LOW = 6;
 
 const float MIN_TEMPERATURE_OK = 18.0;
 const float MAX_TEMPERATURE_OK = 35.0;
@@ -20,13 +19,9 @@ const float MAX_HUMIDITY_OK = 75.0;
 const uint8_t SENSOR_TYPE = DHT11;
 
 const unsigned long SENSOR_INTERVAL = 2000;
-const unsigned long BUZZER_INTERVAL = 250;
 
 unsigned long lastSensorRead = 0;
-unsigned long lastBuzzerToggle = 0;
 
-bool buzzerOn = false;
-bool previousAlertActive = false;
 bool alertActive = false;
 
 struct SensorData {
@@ -81,8 +76,6 @@ AlertState currentAlerts = { NORMAL, NORMAL };
 // MAIN FUNCTIONS
 
 void setup() {
-  pinMode(BUZZER_PIN, OUTPUT);
-
   pinMode(LED_PIN_TEMPERATURE_HIGH, OUTPUT);
   pinMode(LED_PIN_TEMPERATURE_LOW, OUTPUT);
   pinMode(LED_PIN_HUMIDITY_HIGH, OUTPUT);
@@ -92,8 +85,6 @@ void setup() {
   dht.begin();
 
   sendThresholds();
-
-  digitalWrite(BUZZER_PIN, LOW);
   turnOffLEDs();
 }
 
@@ -135,7 +126,6 @@ void loop() {
     }
   }
 
-  updateBuzzer(alertActive);
   updateLEDs(currentAlerts);
 }
 
@@ -251,19 +241,19 @@ AlertState evaluateParameters(const SensorData& data) {
 void updateLEDs(const AlertState& state) {
   digitalWrite(
     LED_PIN_TEMPERATURE_LOW,
-    buzzerOn && state.temperature == BELOW_NORMAL ? HIGH : LOW);
+    state.temperature == BELOW_NORMAL ? HIGH : LOW);
 
   digitalWrite(
     LED_PIN_TEMPERATURE_HIGH,
-    buzzerOn && state.temperature == ABOVE_NORMAL ? HIGH : LOW);
+    state.temperature == ABOVE_NORMAL ? HIGH : LOW);
 
   digitalWrite(
     LED_PIN_HUMIDITY_LOW,
-    buzzerOn && state.humidity == BELOW_NORMAL ? HIGH : LOW);
+    state.humidity == BELOW_NORMAL ? HIGH : LOW);
 
   digitalWrite(
     LED_PIN_HUMIDITY_HIGH,
-    buzzerOn && state.humidity == ABOVE_NORMAL ? HIGH : LOW);
+    state.humidity == ABOVE_NORMAL ? HIGH : LOW);
 }
 
 
@@ -272,36 +262,6 @@ void turnOffLEDs() {
   digitalWrite(LED_PIN_TEMPERATURE_LOW, LOW);
   digitalWrite(LED_PIN_HUMIDITY_HIGH, LOW);
   digitalWrite(LED_PIN_HUMIDITY_LOW, LOW);
-}
-
-
-void updateBuzzer(bool shouldAlert) {
-  unsigned long currentTime = millis();
-
-  if (shouldAlert && !previousAlertActive) {
-    buzzerOn = false;
-    lastBuzzerToggle = currentTime;
-  }
-
-  if (!shouldAlert) {
-    buzzerOn = false;
-
-    digitalWrite(BUZZER_PIN, LOW);
-
-    previousAlertActive = false;
-    return;
-  }
-
-  if (currentTime - lastBuzzerToggle >= BUZZER_INTERVAL) {
-    lastBuzzerToggle = currentTime;
-    buzzerOn = !buzzerOn;
-  }
-
-  digitalWrite(
-    BUZZER_PIN,
-    buzzerOn ? HIGH : LOW);
-
-  previousAlertActive = true;
 }
 
 
