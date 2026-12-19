@@ -2,7 +2,7 @@ import pathlib
 import sqlite3
 
 class DatabaseManager:
-    DEFAULT_DB_PATH = pathlib.Path(__file__).resolve().parent.parent / "databases" / "measurements.local.sqlite3"
+    DEFAULT_DB_PATH = pathlib.Path(__file__).resolve().parent.parent / "databases" / "measurements.sqlite3"
 
     def __init__(self, path = DEFAULT_DB_PATH):
         self._path: pathlib.Path = path
