@@ -117,6 +117,17 @@ class DatabaseManager:
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             """, rows)
 
+    def clear(self):
+        with self._connection as connection_measurements:
+            connection_measurements.execute("""
+                DELETE FROM measurements;
+            """)
+
+        with self._connection as connection_config:
+            connection_config.execute("""
+                DELETE FROM config;
+            """)
+
     def close(self):
         self._connection.close()
 

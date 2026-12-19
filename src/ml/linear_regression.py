@@ -26,7 +26,7 @@ class LinearRegressionHandler:
 
     def _require_min_samples(self, actual_len):
         if actual_len < self._min_samples:
-            raise ValueError(f"Amount of {self._min_samples} samples (minimal) is required (computed: {actual_len}, needed {self._min_samples - actual_len} more)! Try again with more data.")
+            raise ValueError(f"Amount of {self._min_samples} samples (minimal) is required (computed: {actual_len}, needed {self._min_samples - actual_len} more)! Keep in mind that ERROR records are not considered as valid (like INFO or WARNING), so there are {actual_len} valid records. Try again with more data.")
 
 
     def load_data(self, measurements: list[dict]):
