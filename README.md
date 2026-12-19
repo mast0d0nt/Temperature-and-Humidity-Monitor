@@ -36,11 +36,46 @@ Climate monitoring web application featuring a **FastAPI** backend and a **React
 
 ---
 
+## Requirements
+
+* **Python 3.10+** (the code uses `X | Y` type hints).
+* **Node.js 20.19+ or 22.12+** with npm (required by Vite).
+* An Arduino-compatible board is **optional**: a ready database and a model are included.
+
+---
+
+## Quick Start (no board needed)
+
+```bash
+# 1. Python dependencies (from the project root)
+python -m venv .venv
+.venv\Scripts\activate          # Windows; Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+
+# 2. Backend -> http://127.0.0.1:8000
+python -m src.server
+
+# 3. Frontend, in a second terminal -> http://localhost:5173
+cd src/frontend
+npm ci
+npm run dev
+
+# 4. Tests (from the project root directory)
+pip install pytest   # skip if it is already in requirements.txt
+python -m pytest
+```
+
+Open http://localhost:5173. In development Vite proxies `/api` to `http://localhost:8000`, so the backend must be started first. Interactive API docs are available at http://127.0.0.1:8000/docs.
+
+> **Note:** the API and the frontend currently run as two separate dev servers.
+
+---
+
 ## Technical Details & Architecture Notes
 
 ### Data Collection Pipeline (`src.utilities.data_collector`)
 
-Runs `DataCollector.collect()` via `MonitorParser` along the pipeline: `SerialManager` (`src/utilities/serial_manager.py`) -> `DataParser` (`src/utilities/data_parser.py`) -> `DatabaseManager` (`src/utilities/database_manager.py`) -> `LinearRegressionHandler` (`src/ml/linear_regression.py`). Updates `config`, writes parsed measurement records, trains and saves the linear regression model once and prediction graph every 50 records, and prints 10 latest records from the database.
+Runs `DataCollector.collect()` via `MonitorParser` along the pipeline: `SerialManager` (`src/utilities/serial_manager.py`) -> `DataParser` (`src/utilities/data_parser.py`) -> `DatabaseManager` (`src/utilities/database_manager.py`) -> `LinearRegressionHandler` (`src/ml/linear_regression.py`). Updates `config`, writes parsed measurement records, trains and saves the linear regression model once and prediction graph every 50 records, and prints 5 latest records from the database (if there are less than 5 records, the available amount is printed).
 
 **CLI arguments:**
 
@@ -59,7 +94,7 @@ Runs `DataCollector.collect()` via `MonitorParser` along the pipeline: `SerialMa
 
 ### Backend (`src.server`)
 
-Starts Uvicorn via `uvicorn.run("src.server:app", reload=True)` and loads the linear regression model (`model_handler.load_model()`) on startup.
+Starts Uvicorn via `uvicorn.run("src.server:app", reload=True)` and loads the linear regression model (`model_handler.load_model()`) when the module is imported. If the `.joblib` file is missing, the server fails to start with `FileNotFoundError`.
 
 ---
 
@@ -98,12 +133,48 @@ npm run dev
 * **Query parameters:** `limit` (`int | None`, `1` to `1000`, optional).
 * **Behavior:** Returns measurement records from the database via `DatabaseManager.read(limit)`.
 * **Errors:** Query parameter validation errors (`422` when `limit` is outside `1..1000` or invalid) and database/server errors.
+* **Response example:**
+```json
+[
+  {
+    "uuid": "81a1b5c0-07b9-54d2-405b-fb737c44a2f0",
+    "timestamp": "2026-12-14T20:20:37",
+    "level": "INFO",
+    "temperature": 21.6,
+    "humidity": 48.0,
+    "out_of_range_count": 0,
+    "out_of_range_message": null,
+    "error_message": null
+  },
+  {
+    "uuid": "c4f89a12-3b61-5e9a-9d2c-71a0e3b54f11",
+    "timestamp": "2026-12-14T20:21:07",
+    "level": "WARNING",
+    "temperature": 36.5,
+    "humidity": 36.0,
+    "out_of_range_count": 1,
+    "out_of_range_message": "TEMPERATURE_ABOVE",
+    "error_message": null
+  },
+  {
+    "uuid": "e92b4d70-8a15-51c4-8f3e-19d6c2a85b04",
+    "timestamp": "2026-12-14T20:21:37",
+    "level": "WARNING",
+    "temperature": 16.2,
+    "humidity": 76.0,
+    "out_of_range_count": 2,
+    "out_of_range_message": "BOTH_PARAMETERS_ARE_OUT_OF_RANGE",
+    "error_message": null
+  }
+]
+
+```
 
 ### `GET /api/measurements/{uuid}`
 
 * **Path parameters:** `uuid` (`str`).
 * **Behavior:** Returns a single measurement record by `uuid` via `DatabaseManager.read_one(uuid)`.
-* **Error handling:**
+* **Errors:**
   * **`400` (Bad Request)** — Returned when no record is found and `uuid.replace("-", "")` does **not** contain exactly `32` characters. Includes `detail` with `error`, `status_code: 400`, and `requested_uuid`.
   * **`404` (Not Found)** — Returned when `uuid.replace("-", "")` has `32` characters, but no matching record exists in the database. Includes `detail` with `error`, `status_code: 404`, and `requested_uuid`.
 
@@ -111,17 +182,38 @@ npm run dev
 
 * **Behavior:** Returns system configuration via `DatabaseManager.read_config()`.
 * **Errors:** Database read failures or server/network errors.
+* **Response example:**
+```json
+{
+  "MIN_TEMPERATURE_OK": 18,
+  "MAX_TEMPERATURE_OK": 35,
+  "MIN_HUMIDITY_OK": 45,
+  "MAX_HUMIDITY_OK": 75
+}
+```
 
 ### `GET /api/predict/{x}`
 
 * **Path parameters:** `x` (`float`, constrained with `ge=0, le=50`).
-* **Behavior:** Runs `model_handler.predict(x)` and returns:
-
+* **Behavior:** Runs `model_handler.predict(x)` and returns both requested and predicted values.
+* **Errors:** `422` when `x` is not a number or is outside `0..50` (e.g. `/api/predict/abc`, `/api/predict/100`).
+* **Response example:**
 ```json
-{
-  "provided_value": 20.0,
-  "predicted_value": 58.4
-}
+[
+  {
+    "provided_value": 16.0,
+    "predicted_value": 61.8
+  },
+  {
+    "provided_value": 22.5,
+    "predicted_value": 54.2
+  },
+  {
+    "provided_value": 30.0,
+    "predicted_value": 45.6
+  }
+]
+
 ```
 
 ---

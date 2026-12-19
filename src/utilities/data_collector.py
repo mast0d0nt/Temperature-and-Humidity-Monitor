@@ -74,7 +74,7 @@ class DataCollector:
                     print(f"Model was not saved: {error}")
                     raise
 
-            n_latest_records = 10
+            n_latest_records = 5
             print(f"{n_latest_records} latest records:")
             print(database_manager.read(n_latest_records))
 
