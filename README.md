@@ -133,27 +133,37 @@ python -m pytest
 [
   {
     "uuid": "81a1b5c0-07b9-54d2-405b-fb737c44a2f0",
-    "timestamp": "2026-12-14T20:20:37.456789+00:00",
+    "timestamp": "2026-12-14T20:20:37.123456+00:00",
     "level": "INFO",
     "temperature": 21.6,
-    "humidity": 48.0,
+    "humidity": 53.0,
     "out_of_range_count": 0,
     "out_of_range_message": null,
     "error_message": null
   },
   {
     "uuid": "c4f89a12-3b61-5e9a-9d2c-71a0e3b54f11",
-    "timestamp": "2026-12-14T20:21:07.456789+00:00",
+    "timestamp": "2026-12-14T20:21:07.123456+00:00",
     "level": "WARNING",
     "temperature": 36.5,
-    "humidity": 36.0,
+    "humidity": 46.0,
     "out_of_range_count": 1,
     "out_of_range_message": "TEMPERATURE_ABOVE",
     "error_message": null
   },
   {
+    "uuid": "7b19e03a-5d24-58b1-9a6f-3c84e1d27f90",
+    "timestamp": "2026-12-14T21:19:19.123456+00:00",
+    "level": "WARNING",
+    "temperature": 32.7,
+    "humidity": 25.0,
+    "out_of_range_count": 1,
+    "out_of_range_message": "HUMIDITY_BELOW",
+    "error_message": null
+  },
+  {
     "uuid": "e92b4d70-8a15-51c4-8f3e-19d6c2a85b04",
-    "timestamp": "2026-12-14T20:21:37.456789+00:00",
+    "timestamp": "2026-12-14T22:21:37.123456+00:00",
     "level": "WARNING",
     "temperature": 16.2,
     "humidity": 76.0,
@@ -163,7 +173,7 @@ python -m pytest
   },
   {
     "uuid": "4a254d64-8337-54e4-4e34-87d582a25a90",
-    "timestamp": "2026-12-19T10:56:10.123456+00:00",
+    "timestamp": "2026-12-15T10:56:10.123456+00:00",
     "level": "ERROR",
     "temperature": null,
     "humidity": null,
@@ -185,7 +195,7 @@ python -m pytest
 ```json
 {
   "uuid": "81a1b5c0-07b9-54d2-405b-fb737c44a2f0",
-  "timestamp": "2026-12-14T20:20:37.456789+00:00",
+  "timestamp": "2026-12-14T20:20:37.123456+00:00",
   "level": "INFO",
   "temperature": 21.6,
   "humidity": 48.0,
