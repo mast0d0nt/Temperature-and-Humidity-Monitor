@@ -167,7 +167,6 @@ npm run dev
     "error_message": null
   }
 ]
-
 ```
 
 ### `GET /api/measurements/{uuid}`
@@ -177,6 +176,19 @@ npm run dev
 * **Errors:**
   * **`400` (Bad Request)** — Returned when no record is found and `uuid.replace("-", "")` does **not** contain exactly `32` characters. Includes `detail` with `error`, `status_code: 400`, and `requested_uuid`.
   * **`404` (Not Found)** — Returned when `uuid.replace("-", "")` has `32` characters, but no matching record exists in the database. Includes `detail` with `error`, `status_code: 404`, and `requested_uuid`.
+* **Response example:**
+```json
+{
+  "uuid": "81a1b5c0-07b9-54d2-405b-fb737c44a2f0",
+  "timestamp": "2026-12-14T20:20:37",
+  "level": "INFO",
+  "temperature": 21.6,
+  "humidity": 48.0,
+  "out_of_range_count": 0,
+  "out_of_range_message": null,
+  "error_message": null
+}
+```
 
 ### `GET /api/config`
 
@@ -213,7 +225,6 @@ npm run dev
     "predicted_value": 45.6
   }
 ]
-
 ```
 
 ---
