@@ -54,7 +54,7 @@ def test_parse_all_record_levels_and_config():
         "temperature": 35.0,
         "humidity": 85.0,
         "out_of_range_count": 2,
-        "out_of_range_message": "Both parameters are out of range",
+        "out_of_range_message": "BOTH_PARAMETERS_ARE_OUT_OF_RANGE",
     }
     assert processed[2]["processed"] == {
         "level": "WARNING",

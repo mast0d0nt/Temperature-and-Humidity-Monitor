@@ -133,7 +133,7 @@ python -m pytest
 [
   {
     "uuid": "81a1b5c0-07b9-54d2-405b-fb737c44a2f0",
-    "timestamp": "2026-12-14T20:20:37+00:00",
+    "timestamp": "2026-12-14T20:20:37.456789+00:00",
     "level": "INFO",
     "temperature": 21.6,
     "humidity": 48.0,
@@ -143,7 +143,7 @@ python -m pytest
   },
   {
     "uuid": "c4f89a12-3b61-5e9a-9d2c-71a0e3b54f11",
-    "timestamp": "2026-12-14T20:21:07+00:00",
+    "timestamp": "2026-12-14T20:21:07.456789+00:00",
     "level": "WARNING",
     "temperature": 36.5,
     "humidity": 36.0,
@@ -153,7 +153,7 @@ python -m pytest
   },
   {
     "uuid": "e92b4d70-8a15-51c4-8f3e-19d6c2a85b04",
-    "timestamp": "2026-12-14T20:21:37+00:00",
+    "timestamp": "2026-12-14T20:21:37.456789+00:00",
     "level": "WARNING",
     "temperature": 16.2,
     "humidity": 76.0,
@@ -185,7 +185,7 @@ python -m pytest
 ```json
 {
   "uuid": "81a1b5c0-07b9-54d2-405b-fb737c44a2f0",
-  "timestamp": "2026-12-14T20:20:37+00:00",
+  "timestamp": "2026-12-14T20:20:37.456789+00:00",
   "level": "INFO",
   "temperature": 21.6,
   "humidity": 48.0,

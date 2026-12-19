@@ -110,10 +110,9 @@ def test_load_model_validation_errors(tmp_path):
         handler.load_model(bad_range_path)
 
 
-@patch("src.ml.linear_regression.plt.show")
 @patch("src.ml.linear_regression.plt.savefig")
 def test_visualize_saves_figure_when_requested(
-    mock_savefig, mock_show, tmp_path, monkeypatch
+    mock_savefig, tmp_path, monkeypatch
 ):
     monkeypatch.setattr(
         "src.ml.linear_regression.__file__", str(tmp_path / "linear_regression.py")
@@ -127,7 +126,6 @@ def test_visualize_saves_figure_when_requested(
     handler.visualize(save_fig=True)
 
     mock_savefig.assert_called_once()
-    mock_show.assert_called_once()
     saved_file = mock_savefig.call_args[0][0]
     assert saved_file.parent == tmp_path / "graphs"
     assert saved_file.name.startswith("linear_regression_")
