@@ -59,11 +59,18 @@ python -m src.server
 cd src/frontend
 npm ci
 npm run dev
+```
 
-# 4. Tests (from the project root directory)
+---
+
+### Tests (from the project root directory)
+
+```bash
 pip install pytest   # skip if it is already in requirements.txt
 python -m pytest
 ```
+
+---
 
 Open http://localhost:5173. In development Vite proxies `/api` to `http://localhost:8000`, so the backend must be started first. Interactive API docs are available at http://127.0.0.1:8000/docs.
 
@@ -89,7 +96,7 @@ Runs `DataCollector.collect()` via `MonitorParser` along the pipeline: `SerialMa
 
 * **`SerialManager` (`src/utilities/serial_manager.py`)** — Opens the serial port (`pyserial`), reads lines up to `100` records, stops after `5` consecutive empty lines with `TimeoutError`, and catches `serial.SerialException` (port configuration/open failure), `ValueError` (out-of-range parameter), and `KeyboardInterrupt` (user stop).
 * **`DataParser` (`src/utilities/data_parser.py`)** — Splits `|`-delimited `raw` lines by record level (`CONFIG`, `INFO`, `WARNING`, `ERROR`), extracts threshold config (`MIN_TEMPERATURE_OK`, `MAX_TEMPERATURE_OK`, `MIN_HUMIDITY_OK`, `MAX_HUMIDITY_OK`) and processed records; catches `KeyError`, `IndexError`, `ValueError` and `KeyboardInterrupt` (all with 1- or 2-second pause before re-raising/termination).
-* **`DatabaseManager` (`src/utilities/database_manager.py`)** — Initializes `measurements` and `config` SQLite tables, upserts (inserts and updates) config pairs via `update_config`, inserts parsed records via `write`, and provides `read`, `read_one`, and `read_config`.
+* **`DatabaseManager` (`src/utilities/database_manager.py`)** — Initializes `measurements` and `config` SQLite tables, upserts (inserts and updates) config pairs via `update_config`, inserts parsed records via `write`, and provides `read`, `read_one`, `read_config`, `clear`, and `count`.
 * **`LinearRegressionHandler` (`src/ml/linear_regression.py`)** — Loads measurements, preprocesses data, fits a linear regression model, saves/loads `.joblib` model artifacts (`load_model`, `save_model` with path validation, parent directory creation, and overwrite protection), and handles `ValueError` when the number of samples is below `_min_samples` or `FileExistsError` when saving over an existing file without `overwrite=True`.
 
 ### Backend (`src.server`)
@@ -119,8 +126,7 @@ python -m src.server
 ### 3. Frontend (from `src/frontend`)
 
 ```bash
-cd src/frontend
-npm install
+cd src/frontend # if you didn't execute 'Quick Start' block, add npm ci command after this one
 npm run dev
 ```
 
@@ -138,7 +144,7 @@ npm run dev
 [
   {
     "uuid": "81a1b5c0-07b9-54d2-405b-fb737c44a2f0",
-    "timestamp": "2026-12-14T20:20:37",
+    "timestamp": "2026-12-14T20:20:37+00:00",
     "level": "INFO",
     "temperature": 21.6,
     "humidity": 48.0,
@@ -148,7 +154,7 @@ npm run dev
   },
   {
     "uuid": "c4f89a12-3b61-5e9a-9d2c-71a0e3b54f11",
-    "timestamp": "2026-12-14T20:21:07",
+    "timestamp": "2026-12-14T20:21:07+00:00",
     "level": "WARNING",
     "temperature": 36.5,
     "humidity": 36.0,
@@ -158,14 +164,24 @@ npm run dev
   },
   {
     "uuid": "e92b4d70-8a15-51c4-8f3e-19d6c2a85b04",
-    "timestamp": "2026-12-14T20:21:37",
+    "timestamp": "2026-12-14T20:21:37+00:00",
     "level": "WARNING",
     "temperature": 16.2,
     "humidity": 76.0,
     "out_of_range_count": 2,
     "out_of_range_message": "BOTH_PARAMETERS_ARE_OUT_OF_RANGE",
     "error_message": null
-  }
+  },
+  {
+    "uuid": "4a254d64-8337-54e4-4e34-87d582a25a90",
+    "timestamp": "2026-12-19T10:56:10.123456+00:00",
+    "level": "ERROR",
+    "temperature": null,
+    "humidity": null,
+    "out_of_range_count": null,
+    "out_of_range_message": null,
+    "error_message": "DHT_READ_FAILED"
+}
 ]
 ```
 
@@ -180,7 +196,7 @@ npm run dev
 ```json
 {
   "uuid": "81a1b5c0-07b9-54d2-405b-fb737c44a2f0",
-  "timestamp": "2026-12-14T20:20:37",
+  "timestamp": "2026-12-14T20:20:37+00:00",
   "level": "INFO",
   "temperature": 21.6,
   "humidity": 48.0,
