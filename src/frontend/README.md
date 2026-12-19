@@ -37,7 +37,7 @@ React + Vite + SCSS client application styled with a dark hacker HUD theme.
 * `/measurements` (`Measurements`) — Measurements list with UUID filtering.
 * `/measurements/:uuid` (`Measurement`) — Single measurement details, computed metrics, and `400`/`404` error states.
 * `/config` (`Config`) — System configuration (structured and raw JSON).
-* `/predict` (and `/predict/:x`) — Interactive model prediction page (`[0, 50]`).
+* `/predict`, `/predict/:x` (`Predict`) — Interactive model prediction page (range: `[0, 50]`).
 * `*` (`NotFound`) — Fallback page for unmatched routes.
 
 ---
