@@ -101,7 +101,7 @@ Starts Uvicorn via `uvicorn.run("src.server:app", reload=True)` and loads the li
 ## Step-by-Step Commands
 
 > **Important:** Run each service from the directory indicated in its heading so Python module imports and frontend dev/proxy paths resolve properly. **You can control the data flow in one of the following ways:**
-> * Connect the board before running the data collector (`Arduino UNO R3 recommended - you can assebmle the project as visualized in src/schemes/arduino_uno_r3.png, but if you want or know how to rewrite the firmware to adapt it to another board (3.3V Arduino (e.g. Pro Mini, Nano 33 IoT/BLE, Due), ESP32, STM32, Raspberry Pi Pico etc.), you can do it after your board pinout check, because wiring scheme changes.`).
+> * Connect the board before running the data collector (`Arduino UNO R3` target hardware - wire it according to `schemes/arduino_uno_r3.png`. For a 3-pin DHT11 module with a built-in pull-up resistor, omit the external resistor shown on the scheme).
 > * If you don't want to connect a board or don't have one, you can use predefined data: `src/databases/measurements.sqlite3` database and `src/ml/models/linear_regression.joblib` model.
 
 ### 1. Data Collection (from the project root directory)
@@ -211,20 +211,10 @@ npm run dev
 * **Errors:** `422` when `x` is not a number or is outside `0..50` (e.g. `/api/predict/abc`, `/api/predict/100`).
 * **Response example:**
 ```json
-[
-  {
-    "provided_value": 16.0,
-    "predicted_value": 61.8
-  },
-  {
-    "provided_value": 22.5,
-    "predicted_value": 54.2
-  },
-  {
-    "provided_value": 30.0,
-    "predicted_value": 45.6
-  }
-]
+{
+  "provided_value": 30.0,
+  "predicted_value": 45.6
+}
 ```
 
 ---
