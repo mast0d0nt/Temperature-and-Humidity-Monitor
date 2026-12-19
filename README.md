@@ -44,34 +44,6 @@ Climate monitoring web application featuring a **FastAPI** backend and a **React
 
 ---
 
-## Quick Start (no board needed)
-
-```bash
-# 1. Python dependencies (from the project root)
-python -m venv .venv
-.venv\Scripts\activate          # Windows; Linux/macOS: source .venv/bin/activate
-pip install -r requirements.txt
-
-# 2. Backend -> http://127.0.0.1:8000
-python -m src.server
-
-# 3. Frontend, in a second terminal -> http://localhost:5173
-cd src/frontend
-npm ci
-npm run dev
-```
-
----
-
-### Tests (from the project root directory)
-
-```bash
-pip install pytest   # skip if it is already in requirements.txt
-python -m pytest
-```
-
----
-
 Open http://localhost:5173. In development Vite proxies `/api` to `http://localhost:8000`, so the backend must be started first. Interactive API docs are available at http://127.0.0.1:8000/docs.
 
 > **Note:** the API and the frontend currently run as two separate dev servers.
@@ -111,23 +83,40 @@ Starts Uvicorn via `uvicorn.run("src.server:app", reload=True)` and loads the li
 > * Connect the board before running the data collector (`Arduino UNO R3` target hardware - wire it according to `schemes/arduino_uno_r3.png`. For a 3-pin DHT11 module with a built-in pull-up resistor, omit the external resistor shown on the scheme).
 > * If you don't want to connect a board or don't have one, you can use predefined data: `src/databases/measurements.sqlite3` database and `src/ml/models/linear_regression.joblib` model.
 
-### 1. Data Collection (from the project root directory)
+### 1. Dependenices installation:
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+### 2. Data Collection (from the project root directory)
 
 ```bash
 python -m src.utilities.data_collector -p <PORT> [-b 9600] [-t 3] [-d <DB_PATH>] [-m <MODEL_PATH>]
 ```
 
-### 2. Backend (from the project root directory)
+### 3. Backend (from the project root directory)
 
 ```bash
 python -m src.server
 ```
 
-### 3. Frontend (from `src/frontend`)
+### 4. Frontend (from `src/frontend`)
 
 ```bash
-cd src/frontend # if you didn't execute 'Quick Start' block, add npm ci command after this one
+cd src/frontend
+npm ci
 npm run dev
+```
+
+---
+
+## Tests (from the project root directory)
+
+```bash
+pip install pytest   # skip if it is already in requirements.txt
+python -m pytest
 ```
 
 ---
