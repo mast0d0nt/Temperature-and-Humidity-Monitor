@@ -35,7 +35,7 @@ class DataParser:
                                 "temperature": float(record_components[1]),
                                 "humidity": float(record_components[2]),
                                 "out_of_range_count": int(record_components[3]),
-                                "out_of_range_message": "Both parameters are out of range",
+                                "out_of_range_message": "BOTH_PARAMETERS_ARE_OUT_OF_RANGE",
                             }
                         else:
                             record["processed"] = {
