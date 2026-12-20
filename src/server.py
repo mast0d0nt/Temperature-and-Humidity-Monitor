@@ -2,7 +2,6 @@ from fastapi import FastAPI, Query, Path
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import HTTPException
 import uvicorn
-import pathlib
 
 from src.utilities.database_manager import DatabaseManager
 from src.ml.linear_regression import LinearRegressionHandler
