@@ -234,6 +234,12 @@ python -m pytest
 
 ---
 
+## Security
+
+There is a `_security` folder in project structure. It contains an archive with a nested archive and an `.asc` file - digital signature. **To verify archive originality**, you can download archive **from `_security` folder**, extract nested archive (`.7z`) and `.asc` file from it to directory **selected by you** and run the following command in Bash/WSL console: `gpg --verify temperature_and_humidity_monitor_archive.7z.asc temperature_and_humidity_monitor_archive.7z` - first parameter is a digital signature (`.asc` file), second one is an archive (`.7z` file).
+
+---
+
 ## License
 
 This project is licensed under the MIT license. See the `LICENSE` file in root directory for details.
