@@ -12,8 +12,6 @@ app = FastAPI()
 model_handler = LinearRegressionHandler()
 model_handler.load_model()
 
-FRONTEND_DIST = pathlib.Path(__file__).resolve().parent / "frontend" / "dist"
-
 
 @app.get("/api/measurements")
 def get_measurements(limit: int | None = Query(None, ge=1, le=1000)):
